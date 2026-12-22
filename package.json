@@ -1,0 +1,58 @@
+{
+  "name": "strandsdeck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A customizable new tab page for Chrome, Brave, Edge and Firefox",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build -b chrome && wxt build -b brave && wxt build -b edge && wxt build -b firefox",
+    "build:chrome": "wxt build -b chrome",
+    "build:brave": "wxt build -b brave",
+    "build:edge": "wxt build -b edge",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip -b chrome && wxt zip -b brave && wxt zip -b edge && wxt zip -b firefox",
+    "zip:verify": "node scripts/release.mjs verify",
+    "version": "node scripts/release.mjs stamp && git add CHANGELOG.md",
+    "lint:firefox": "pnpm dlx addons-linter@10.18.0 builds/firefox",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run",
+    "test:browser": "wxt build -b chrome && playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "icons": "node scripts/gen-icons.mjs",
+    "notices": "node scripts/gen-notices.mjs",
+    "engine-icons": "node scripts/fetch-engine-icons.mjs",
+    "wallpapers": "node scripts/fetch-wallpapers.mjs",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
+    "dompurify": "^3.5.2",
+    "gridstack": "14.0.0",
+    "marked": "^18.4.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@wxt-dev/module-svelte": "^2.0.5",
+    "fflate": "^0.8.4",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

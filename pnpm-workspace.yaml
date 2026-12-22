@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - esbuild
+  - spawn-sync
+overrides:
+  # Only used by tests (through vitest); older versions have known vulnerabilities.
+  happy-dom: ">=21.0.4"
+  # Only used by the build (through wxt); older versions have known vulnerabilities.
+  domutils: ">=4.1.0"

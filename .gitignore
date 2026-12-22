@@ -1,0 +1,21 @@
+node_modules/
+.output/
+.wxt/
+.tmp/
+coverage/
+test-results/
+web-ext.config.ts
+
+# Ready-to-load extensions (pnpm build) and store packages (pnpm zip)
+builds/*
+!builds/README.md
+*.zip
+
+# Never commit secrets
+.env*
+!.env.example
+*.pem
+*.key
+
+*.log
+.DS_Store

@@ -1,0 +1,23 @@
+name: Something doesn't work
+description: Report a bug
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got. Screenshots help. Please don't attach a dashboard export, because it contains your notes and links.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Browser
+      options: [Chrome, Brave, Edge, Firefox, Another one]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      description: Of StrandsDeck (on your browser's extensions page) and of the browser.
+      placeholder: StrandsDeck 1.0.0, Firefox 161
+    validations:
+      required: true
