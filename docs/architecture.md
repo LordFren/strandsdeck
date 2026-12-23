@@ -140,6 +140,6 @@ Each build is about 3.8 MB. Most of that is the bundled wallpapers in `public/wa
 
 ## Checks
 
-`pnpm typecheck`, `pnpm test` and `pnpm format:check` run on every push and pull request, along with a build for every browser, a check for known vulnerabilities in dependencies, and Mozilla's add-on linter on the Firefox build ([.github/workflows/ci.yml](../.github/workflows/ci.yml)). Unit tests sit next to the code they cover, as `*.test.ts`.
+`pnpm typecheck`, `pnpm test` and `pnpm format:check` run on every push and pull request that changes more than documents, along with a build for every browser, a check for known vulnerabilities in dependencies, and Mozilla's add-on linter on the Firefox build ([.github/workflows/ci.yml](../.github/workflows/ci.yml)). Unit tests sit next to the code they cover, as `*.test.ts`.
 
 `pnpm test:browser` builds the Chromium extension and tries it in a real browser with [Playwright](https://playwright.dev), with made-up data and no internet ([e2e](../e2e)). It is for what would be costly or easy to miss: saved data, security, dragging, focus, and the shine trail. A fix that is only about looks needs no test there. Check that a new test fails without the fix. Playwright can't load extensions in Firefox, so that stays a manual check.

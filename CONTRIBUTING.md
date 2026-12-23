@@ -34,7 +34,7 @@ pnpm exec playwright install --no-shell chromium
 pnpm test:browser
 ```
 
-They can't run in Firefox, so try the change there by hand (`pnpm dev:firefox`). GitHub runs everything else, including the zips.
+They can't run in Firefox, so try the change there by hand (`pnpm dev:firefox`). GitHub runs everything else, including the zips, unless only documents changed.
 
 Start with [docs/architecture.md](docs/architecture.md) for how things fit together, and [docs/widgets.md](docs/widgets.md#writing-a-new-widget) to add a widget.
 
@@ -44,10 +44,11 @@ For maintainers. Every pull request that people will notice adds a line under `#
 
 ```sh
 pnpm version patch          # or minor, or major
-git push --follow-tags
+git push                    # GitHub runs the checks
+git push --follow-tags      # once they have passed: makes the release
 ```
 
-The first command raises the version, dates the changelog section, commits and tags. The pushed tag then makes GitHub run all checks, build the zips and publish them as a [release](https://github.com/LordFren/strandsdeck/releases). A version is never replaced: to fix a release, make a new one.
+The first command raises the version, dates the changelog section, commits and tags. The pushed tag then makes GitHub publish the zips from those checks as a [release](https://github.com/LordFren/strandsdeck/releases). If you push the tag before the checks have passed, they run a second time. A version is never replaced: to fix a release, make a new one.
 
 Upload the same zips to the stores: `chrome` to the Chrome Web Store, `edge` to Edge Add-ons, and `firefox` together with `sources` to Firefox Add-ons.
 

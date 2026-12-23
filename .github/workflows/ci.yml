@@ -1,10 +1,13 @@
 name: Checks
 
 on:
+  # Not for changes to the documents alone.
   push:
     branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
-  # release.yml runs the same checks and publishes the zips they made.
+    paths-ignore: ["**.md", "docs/**"]
+  # release.yml publishes the zips made here, and runs this only if the commit hasn't passed yet.
   workflow_call:
 
 permissions:
@@ -68,6 +71,8 @@ jobs:
       - run: pnpm lint:firefox
 
   browser:
+    # No need to start a browser when the quick checks fail.
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

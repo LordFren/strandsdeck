@@ -1,6 +1,7 @@
 name: Release
 
-# Pushing a version tag (made by `pnpm version`) checks, builds and publishes that version.
+# Pushing a version tag (made by `pnpm version`) publishes that version. The zips come from the checks that already
+# passed for the same commit on main; the checks run again only if there are none.
 on:
   push:
     tags: ["v*"]
@@ -12,6 +13,11 @@ jobs:
   version:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # look up earlier checks
+    outputs:
+      checked: ${{ steps.earlier.outputs.run }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,17 +27,34 @@ jobs:
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - name: The tag, package.json and changelog agree
         run: node scripts/release.mjs notes "$GITHUB_REF_NAME"
+      - name: Look for passed checks of this commit
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --branch main --event push --status success --limit 1 --json databaseId --jq '.[].databaseId')
+          if [[ -n "$run" ]]; then
+            # The zips are kept for 14 days.
+            zips=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.name == "strandsdeck-zips" and (.expired | not))] | length')
+            if [[ "$zips" == 0 ]]; then run=""; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Passed checks: ${run:-none, running them now}"
 
   checks:
     needs: version
+    if: needs.version.outputs.checked == ''
     uses: ./.github/workflows/ci.yml
 
   publish:
-    needs: checks
+    needs: [version, checks]
+    # Also when the checks were skipped, because they had passed before.
+    if: ${{ !cancelled() && needs.version.result == 'success' && (needs.checks.result == 'success' || needs.version.outputs.checked != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write # create the release
+      actions: read # get the zips from the earlier checks
       id-token: write # sign the statement that these files were built here…
       attestations: write # …and store it
     steps:
@@ -43,6 +66,8 @@ jobs:
         with:
           name: strandsdeck-zips
           path: zips
+          run-id: ${{ needs.version.outputs.checked || github.run_id }}
+          github-token: ${{ github.token }}
       - run: sha256sum --check SHA256SUMS.txt
         working-directory: zips
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
