@@ -52,15 +52,22 @@ interface Deck {
 }
 
 /** A browser of its own for every test, with the extension in it and no way to reach the internet. */
-export const test = base.extend<{ deck: Deck; errors: string[] }>({
+export const test = base.extend<{ deck: Deck; errors: string[]; scale: number }>({
+  /** Display scaling, as set in Windows. Above 1 the page fills a real window instead of a fixed size. */
+  scale: [1, { option: true }],
   errors: async ({}, use) => {
     await use([]);
   },
-  deck: async ({ errors }, use) => {
+  deck: async ({ errors, scale }, use) => {
     const context = await chromium.launchPersistentContext("", {
       channel: "chromium",
-      viewport: { width: 1440, height: 900 },
-      args: [`--disable-extensions-except=${BUILD}`, `--load-extension=${BUILD}`, "--host-resolver-rules=MAP * ~NOTFOUND"],
+      viewport: scale === 1 ? { width: 1440, height: 900 } : null,
+      args: [
+        `--disable-extensions-except=${BUILD}`,
+        `--load-extension=${BUILD}`,
+        "--host-resolver-rules=MAP * ~NOTFOUND",
+        ...(scale === 1 ? [] : [`--force-device-scale-factor=${scale}`]),
+      ],
     });
     const worker: Worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
     const url = new URL("/newtab.html", worker.url()).href;

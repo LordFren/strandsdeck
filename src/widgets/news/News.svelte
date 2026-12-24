@@ -497,9 +497,12 @@
     padding: 0;
     background: var(--input-bg);
     overflow: hidden;
+    isolation: isolate;
   }
+  /* Under the row's own content, so the row's hover line is drawn over the picture. */
   .cover {
     position: relative;
+    z-index: -1;
     flex-shrink: 0;
     aspect-ratio: 16 / 9;
     background: var(--input-bg);

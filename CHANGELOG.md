@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-12-24
+
+- Fixed: widgets that fit their content could keep jumping between two heights after resizing the window, with display scaling or browser zoom.
+- Fixed: the hover line around news cards was hidden behind the picture.
+
 ## 1.0.0 — first public version
 
 ### The page

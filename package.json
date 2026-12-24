@@ -1,6 +1,6 @@
 {
   "name": "strandsdeck",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A customizable new tab page for Chrome, Brave, Edge and Firefox",
   "license": "MIT",

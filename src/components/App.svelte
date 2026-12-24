@@ -198,9 +198,10 @@
   main {
     --pt: 16px;
     --pb: 44px;
-    /* As wide with a scrollbar (10px, styles.css) as without. Otherwise a page that only just needs one can loop:
-       it narrows the article cards, they get shorter, it goes, they get taller, it comes back. */
-    width: min(100%, 100vw - 10px);
+    /* As wide with a scrollbar (10px, styles.css, and up to 1px more with display scaling) as without. Otherwise
+       a page that only just needs one can loop: it narrows the article cards, they get shorter, it goes, they get
+       taller, it comes back. */
+    width: min(100%, 100vw - 11px);
     padding: var(--pt) 16px var(--pb);
   }
   .canvas {

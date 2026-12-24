@@ -363,10 +363,15 @@
         };
         const low = Math.max(inner?.getBoundingClientRect().top ?? top, ...kids.map(natural));
         const extent = low - top + parseFloat(getComputedStyle(body).paddingBottom);
-        const chrome = widget.offsetHeight - body.offsetHeight;
-        const inset = node.offsetHeight - content.offsetHeight;
-        const cell = grid.getCellHeight();
-        const rows = Math.max(n.minH ?? 1, Math.ceil((chrome + extent + inset) / cell));
+        // Exact sizes: offsetHeight is rounded, which at 125% or 150% display scaling changed the result with the
+        // widget's own height, so it kept jumping between two.
+        const height = (e: Element) => e.getBoundingClientRect().height;
+        const chrome = height(widget) - height(body);
+        const inset = height(node) - height(content);
+        const need = (chrome + extent + inset) / grid.getCellHeight();
+        // A height that fits within a fraction of a pixel stays.
+        const now = n.h ?? 0;
+        const rows = Math.max(n.minH ?? 1, need < now + 0.1 && need > now - 1.1 ? now : Math.ceil(need));
         if (rows === n.h || gesture) return;
         if (auto) {
           // Measured only: the automatic layout is worked out again around it, and nothing is saved.

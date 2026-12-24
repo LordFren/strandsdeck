@@ -10,22 +10,43 @@ Upload `strandsdeck-<version>-chrome.zip` to Chrome and `strandsdeck-<version>-e
 
 **Category:** Functionality & UI in Chrome, Productivity in Edge, or the closest one offered.
 
-**Description:**
+**Language:** English (United Kingdom), or English if that isn't offered
 
-> StrandsDeck replaces your new tab page with one you set up yourself.
->
-> The page is made of widgets that you drag, resize and set up: favourites, search, a clock, news, notes and embedded pages. Add as many as you want, on as many pages as you want.
->
-> - Search starts with the search engine set in your browser
-> - Follow sites, blogs and channels in the news widget
-> - Light and dark mode, built-in wallpapers or your own image
-> - Add the page you're on to your favourites from the toolbar or the right-click menu
-> - Export and import your dashboard as a file
-> - English, German, Spanish, French and Hungarian
->
-> Your data: your dashboard is stored in your browser and never sent to us. There is no account, no tracking and no ads. What you search for goes to the search engine you use. News, embedded pages and images from the web are loaded from the sites you choose.
+**Description** (Chrome shows plain text, no Markdown):
 
-**Screenshots:** Chrome wants exactly 1280×800. [screenshot.jpg](screenshot.jpg) has the right shape but is 1440×900, so scale it down first.
+```text
+Tired of a new tab page with a few pinned links on top of a huge picture? Build your own. Favourites, search, news and notes: drag them, resize them, and add as many pages as you like. No account, no tracking, no ads.
+
+WHAT YOU CAN PUT ON IT
+
+• Favourites: as many as you want, as tiles or a list. Add the page you're on with one click, or import your bookmarks.
+• Search: starts with your browser's own engine. Type "cats -yt" to search YouTube instead, or add your own engines and shortcuts.
+• News: follow sites, blogs, YouTube channels and subreddits, and hide the topics you're sick of.
+• Notes, a clock and embedded pages, such as a Grafana panel or a camera feed.
+
+MAKE IT LOOK THE WAY YOU LIKE
+
+Light or dark, any accent colour, built-in wallpapers or your own image. Use separate pages for work and home.
+
+IT'S YOURS
+
+Your dashboard stays in your browser and is never sent to us. You can export it as a file whenever you want. What you search for goes to the search engine you use. News, embedded pages and images from the web are loaded from the sites you choose.
+
+StrandsDeck is free and open source.
+
+Available in English, German, Spanish, French and Hungarian.
+```
+
+**Images**, all in [store/](store/) and in the sizes Chrome asks for:
+
+| Field | File |
+| --- | --- |
+| Store icon | [icon-128.png](store/icon-128.png) |
+| Screenshots, in this order | [1](store/screenshot-1-dashboard.jpg), [2](store/screenshot-2-light.jpg), [3](store/screenshot-3-simple.jpg), [4](store/screenshot-4-widgets.jpg), [5](store/screenshot-5-settings.jpg) |
+| Small promo tile | [promo-small-440x280.jpg](store/promo-small-440x280.jpg) |
+| Marquee promo tile | [promo-marquee-1400x560.jpg](store/promo-marquee-1400x560.jpg) |
+
+Leave the promo video empty.
 
 **Homepage:** https://github.com/LordFren/strandsdeck
 

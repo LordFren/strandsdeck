@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { dashboard, expect, link, test, widget } from "./extension.ts";
+import { articles, dashboard, expect, FEED, link, test, widget } from "./extension.ts";
 
 // The trail of a fast sweep is a requested feature: a new glint must never cancel the ones still running.
 test("a fast sweep over the favourites leaves a glint running on every one", async ({ deck }) => {
@@ -52,4 +52,45 @@ test("a button's tooltip doesn't stay after its dialog closes, but Tab still sho
   await page.locator('.rail [data-tip="Settings"]').focus();
   await page.keyboard.press("Shift+Tab");
   await expect.poll(() => opacity(page)).toBe(1);
+});
+
+test.describe("with 150% display scaling", () => {
+  test.use({ scale: 1.5 });
+
+  // Rounded measurements once made a widget's height depend on itself, so it kept jumping between two.
+  test("widgets that fit their content settle after the window is resized", async ({ deck }) => {
+    const cache = articles(12);
+    for (const item of cache[FEED]!.items) Object.assign(item, { image: "https://feed.example/image.jpg" });
+    const settings = { layout: "cards", sources: [{ id: "f", url: FEED, title: "Feed" }] };
+    const news = [
+      widget({ id: "a", type: "news", w: 15, h: 10, settings }),
+      widget({ id: "b", type: "news", y: 14, w: 24, h: 6, settings: { ...settings, limit: 6 } }),
+    ];
+    await deck.store({ dashboard: dashboard(news), "news-cache": cache });
+    const page = await deck.open();
+    await expect(page.locator(".cover")).toHaveCount(18);
+    const cdp = await page.context().newCDPSession(page);
+    const { windowId } = await cdp.send("Browser.getWindowForTarget");
+    const jumping: number[] = [];
+    for (let width = 1090; width < 1500; width += 27) {
+      await cdp.send("Browser.setWindowBounds", { windowId, bounds: { width, height: 900 } });
+      // Following the animation to a new height is fine; going back to the one just left, again and again, is not.
+      const returns = await page.evaluate(async () => {
+        const heights = () => [...document.querySelectorAll(".grid-stack-item")].map((e) => e.getAttribute("gs-h")).join();
+        const start = performance.now();
+        const seen = [heights()];
+        let count = 0;
+        while (performance.now() - start < 900) {
+          await new Promise(requestAnimationFrame);
+          const now = heights();
+          if (now === seen.at(-1)) continue;
+          if (now === seen.at(-2)) count++;
+          seen.push(now);
+        }
+        return count;
+      });
+      if (returns > 2) jumping.push(width);
+    }
+    expect(jumping).toEqual([]);
+  });
 });
