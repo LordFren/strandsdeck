@@ -265,6 +265,24 @@
     });
   });
 
+  /**
+   * The page never gets shorter while editing: the browser would scroll up to fit it, and everything would move
+   * under the pointer. It grows as needed, and shrinks to its widgets when editing ends.
+   */
+  let field: HTMLDivElement;
+  let held = $state(0);
+  /** Derived, so that saving the dashboard (after every drop) doesn't count as a change. */
+  const heldFor = $derived(page.widgets.length ? `${size} ${rowHeight}` : "");
+  $effect(() => {
+    const key = heldFor; // another layout: start again from its own height
+    held = 0;
+    // An empty page has nothing to move, and its message should stay in view.
+    if (!editing || !key) return;
+    const ro = new ResizeObserver(() => (held = Math.max(held, field.getBoundingClientRect().height)));
+    ro.observe(field, { box: "border-box" });
+    return () => ro.disconnect();
+  });
+
   /** What the last keyboard move did, for screen readers. */
   let announce = $state("");
 
@@ -438,7 +456,7 @@
   }
 </script>
 
-<div class="field" class:editing style:--row="{rowHeight}px">
+<div class="field" class:editing style:--row="{rowHeight}px" style:min-height="{held}px" bind:this={field}>
   <DotGrid {columns} {rowHeight} show={editing} active={lit} />
   <div class="grid-stack" class:editing bind:this={el}>
     {#each shown as w (w.id)}
@@ -468,6 +486,8 @@
   }
   .field {
     position: relative;
+    /* Leaving edit mode: the space that was kept closes in a glide. */
+    transition: min-height 0.25s var(--ease-out);
   }
   .grid-stack {
     min-height: 200px;
@@ -475,9 +495,12 @@
   /* Edit mode: down to the bottom of the screen, with three spare rows under everything to drag into. */
   .field.editing {
     padding-bottom: calc(3 * var(--row));
+    transition: none;
   }
   .editing .grid-stack {
     min-height: max(200px, calc(100vh - var(--pt, 16px) - var(--pb, 44px) - 3 * var(--row)));
+    /* gridstack animates the height, and the kept height would be taken from halfway. */
+    transition: none;
   }
   :global(.grid-stack-item-content) {
     overflow: visible !important;

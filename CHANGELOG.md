@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 — 2026-12-28
+
+- The page no longer jumps while you rearrange widgets. It keeps its height until you click Done.
+
 ## 1.0.2 — 2026-12-28
 
 - Embedded pages without a background of their own now follow light and dark mode instead of always being white. In the widget's settings you can also make them transparent or pick a colour.

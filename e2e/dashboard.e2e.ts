@@ -186,3 +186,84 @@ test("the background behind an embedded page follows the theme, or the user's ch
     await expect.poll(() => pixel("own"), mode).toBe("18,171,52");
   }
 });
+
+test("the page keeps its height while widgets are rearranged, until Done", async ({ deck }) => {
+  const note = (id: string, y: number) => widget({ id, type: "notes", y, settings: { text: id } });
+  const tall = widget({ id: "tall", type: "embed", h: 50, settings: { url: "https://embed.example/" } });
+  const saved = dashboard([tall, note("first", 50), note("second", 54)]);
+  const medium = { tall: { x: 0, y: 8, w: 6, h: 50 }, first: { x: 0, y: 0, w: 6, h: 4 }, second: { x: 0, y: 4, w: 6, h: 4 } };
+  Object.assign(saved.pages[0]!, { layouts: { medium } });
+  await deck.store({ dashboard: saved });
+  const page = await deck.open();
+  /** Page height and scroll position. */
+  const view = () => page.evaluate(() => [document.documentElement.scrollHeight, Math.round(scrollY)] as const);
+  const height = async () => (await view())[0];
+  const opened = await height();
+  const item = (id: string) => page.locator(`[gs-id="${id}"]`);
+  const settled = () => page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+
+  await page.getByRole("button", { name: "Edit layout" }).click();
+  await settled();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  const before = await view();
+  expect(before[1]).toBeGreaterThan(1000);
+
+  /** Not shorter, and not scrolled. (It may grow a little: a widget is picked up by moving it down a bit.) */
+  const steady = async () => {
+    const [h, scrolled] = await view();
+    expect(h).toBeGreaterThanOrEqual(before[0]);
+    expect(scrolled).toBe(before[1]);
+  };
+
+  await item("tall")
+    .getByRole("button", { name: "Remove" })
+    .evaluate((b: HTMLElement) => b.click());
+  await expect(item("tall")).toHaveCount(0);
+  await settled();
+  await steady();
+
+  // The lowest widget, up past the other one.
+  const drag = async (id: string, dy: number, during: () => Promise<void>) => {
+    const box = (await item(id).boundingBox())!;
+    const [x, y] = [box.x + 40, box.y + box.height - 40];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 4, y + 4); // picks it up
+    await page.mouse.move(x + 4, y + dy, { steps: 12 });
+    await during();
+    await page.mouse.up();
+    await settled();
+  };
+  const y = async (id: string) => (await deck.saved()).pages[0]!.widgets.find((w) => w.id === id)!.y;
+  await drag("second", -48 * 8, steady);
+  await expect.poll(() => y("second")).toBeLessThan(50);
+  await steady();
+
+  // Down again, below everything: the page makes room.
+  await drag("second", 48 * 10, async () => {});
+  await expect.poll(() => y("second")).toBeGreaterThan(54);
+  await expect.poll(height).toBeGreaterThan(before[0]);
+
+  // Another layout has a height of its own: in this one the widgets are at the top.
+  await page.getByRole("button", { name: "Medium" }).click();
+  await expect.poll(height).toBeLessThan(1000);
+  await page.getByRole("button", { name: "Wide" }).click();
+  await expect.poll(height).toBeGreaterThan(before[0]);
+
+  // Done: as tall as its widgets again.
+  await item("second")
+    .getByRole("button", { name: "Remove" })
+    .evaluate((b: HTMLElement) => b.click());
+  await expect(item("second")).toHaveCount(0);
+  await settled();
+  expect(await height()).toBeGreaterThan(before[0]);
+  await page.getByRole("button", { name: "Done" }).first().click();
+  await expect.poll(height).toBe(opened - 4 * 48); // without the four rows of the second
+
+  // An empty page keeps nothing, so its message is in view.
+  await page.getByRole("button", { name: "Edit layout" }).click();
+  await item("first")
+    .getByRole("button", { name: "Remove" })
+    .evaluate((b: HTMLElement) => b.click());
+  await expect.poll(height).toBeLessThan(1200);
+});
