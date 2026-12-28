@@ -42,6 +42,7 @@
   const privacy = $derived(THROWAWAY && !settings.cookies ? { credentialless: true } : {});
 
   const inv = $derived(100 / settings.zoom);
+  const background = $derived(settings.background === "theme" ? "rgb(var(--card-rgb))" : settings.background);
 </script>
 
 {#if src}
@@ -54,6 +55,7 @@
       style:width="{inv}%"
       style:height="{inv}%"
       style:transform="scale({settings.zoom})"
+      style:background-color={background}
       referrerpolicy="no-referrer"
     ></iframe>
   {/key}
@@ -66,6 +68,6 @@
     border: 0;
     transform-origin: 0 0;
     border-radius: calc(var(--radius) - 6px);
-    background: white;
+    color-scheme: var(--frame-scheme);
   }
 </style>

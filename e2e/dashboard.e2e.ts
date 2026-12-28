@@ -125,3 +125,64 @@ test("a dashboard from someone else can't run code or pose as the app", async ({
   expect(await frame.evaluate((f) => (f as any).credentialless)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("a dialog stays open when text is selected past its edge or the page beside it is clicked", async ({ deck }) => {
+  await deck.store({ dashboard: dashboard([widget({ id: "links", type: "links", title: "Mine", settings: { links: [link("a")] } })]) });
+  const page = await deck.open();
+  const dialog = page.locator("dialog[open]");
+  const open = () => page.locator(".widget-action").click();
+  await open();
+  const input = dialog.locator("input").first();
+  await input.fill("Something I typed");
+  const box = (await input.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(30, box.y, { steps: 5 });
+  await page.mouse.up();
+  await page.mouse.click(30, 450);
+  // Longer than the dialog takes to leave.
+  await page.waitForTimeout(500);
+  await expect(input).toHaveValue("Something I typed");
+
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toHaveCount(0);
+  await open();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});
+
+test("the background behind an embedded page follows the theme, or the user's choice", async ({ deck }) => {
+  const embed = (id: string, x: number, background?: string) =>
+    widget({ id, type: "embed", x, w: 6, frameless: true, settings: { url: "https://embed.example/", background } });
+  const context = (await deck.open()).context();
+  await context.route("https://embed.example/", (r) => r.fulfill({ contentType: "text/html", body: "<body>" }));
+  const reader = await context.newPage();
+  for (const mode of ["dark", "light"] as const) {
+    const widgets = [embed("theme", 0), embed("clear", 6, "transparent"), embed("own", 12, "#12ab34")];
+    const background = { type: "color", value: "#336699", blur: 0, dim: 0 } as const;
+    await deck.store({ dashboard: dashboard(widgets, { mode, background }) });
+    const page = await deck.open();
+    /** The colour really on screen, in the middle of the widget: browsers can paint white behind a frame by themselves. */
+    const pixel = async (id: string) => {
+      const png = (await page.locator(`[gs-id="${id}"] iframe`).screenshot()).toString("base64");
+      return reader.evaluate(async (data) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const c = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+        c.drawImage(image, 0, 0);
+        return [...c.getImageData(image.width / 2, image.height / 2, 1, 1).data.slice(0, 3)].join();
+      }, png);
+    };
+    const card = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--card-rgb")
+        .trim()
+        .split(/[\s,]+/)
+        .join(),
+    );
+    await expect.poll(() => pixel("theme"), mode).toBe(card);
+    await expect.poll(() => pixel("clear"), mode).toBe("51,102,153");
+    await expect.poll(() => pixel("own"), mode).toBe("18,171,52");
+  }
+});

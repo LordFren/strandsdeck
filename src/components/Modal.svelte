@@ -53,7 +53,6 @@
 
   let dialog = $state<HTMLDialogElement>();
   let drag: { x: number; y: number; w: number; h: number } | null = null;
-  let justResized = false;
   // The pointer is hidden over the corner; the outer arc stands in for it while hovering or dragging.
   let hoverCorner = $state(false);
   let dragging = $state(false);
@@ -116,8 +115,6 @@
     if (!drag) return;
     drag = null;
     dragging = false;
-    justResized = true;
-    setTimeout(() => (justResized = false));
     if (key && h) {
       try {
         localStorage.setItem(key, JSON.stringify({ w, h }));
@@ -164,6 +161,8 @@
   }
 </script>
 
+<!-- Clicking beside the dialog doesn't close it: that also happens when text is selected past its edge, and it would
+     throw away what was typed. -->
 <dialog
   use:open
   out:popOut|global
@@ -179,7 +178,6 @@
     onclose();
   }}
   onkeydown={trapTab}
-  onclick={(e) => e.target === e.currentTarget && !justResized && onclose()}
 >
   <header>
     <h2>

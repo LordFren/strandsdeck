@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-12-28
+
+- Embedded pages without a background of their own now follow light and dark mode instead of always being white. In the widget's settings you can also make them transparent or pick a colour.
+- Dialogs no longer close when you click beside them or select text past their edge, so what you typed isn't lost. Close them with the X, Cancel or Esc.
+- Fixed: in Firefox, favourites with an emoji had a dark tile even in light mode.
+
 ## 1.0.1 — 2026-12-24
 
 - Fixed: widgets that fit their content could keep jumping between two heights after resizing the window, with display scaling or browser zoom.

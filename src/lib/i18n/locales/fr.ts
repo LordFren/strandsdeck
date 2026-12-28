@@ -119,6 +119,11 @@ export const fr: Messages = {
   "edit.reset": "Revenir en automatique",
   "edit.resetDone": "Cette taille suit à nouveau la disposition large",
   // embed
+  "embed.background": "Arrière-plan",
+  "embed.bg.theme": "Couleur du thème",
+  "embed.bg.transparent": "Transparent",
+  "embed.backgroundHint":
+    "Visible derrière les pages qui n’ont pas leur propre fond. Si le texte est difficile à lire, essayez une autre couleur.",
   "embed.cookies": "Autoriser les cookies et la connexion",
   "embed.cookiesHintFirefox":
     "Désactivé, les scripts de la page ne peuvent utiliser ni cookies ni stockage, ce qui empêche certaines pages de fonctionner. Dans Firefox, le site reçoit toujours les cookies de vos visites normales.",

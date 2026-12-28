@@ -119,6 +119,10 @@ export const es: Messages = {
   "edit.reset": "Volver a automático",
   "edit.resetDone": "Este tamaño vuelve a seguir el diseño ancho",
   // embed
+  "embed.background": "Fondo",
+  "embed.bg.theme": "Color del tema",
+  "embed.bg.transparent": "Transparente",
+  "embed.backgroundHint": "Se ve detrás de las páginas que no tienen fondo propio. Si el texto se lee mal, prueba otro color.",
   "embed.cookies": "Permitir cookies e inicio de sesión",
   "embed.cookiesHintFirefox":
     "Si está desactivado, los scripts de la página no pueden usar cookies ni almacenamiento, y algunas páginas dejan de funcionar. En Firefox, el sitio sigue recibiendo las cookies de tus visitas normales.",

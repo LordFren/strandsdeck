@@ -2,28 +2,52 @@
 
 Text for the submission form on [addons.mozilla.org](https://addons.mozilla.org/developers/).
 
+The Firefox listing: https://addons.mozilla.org/firefox/addon/strandsdeck/
+
 ## Listing
 
 **Name:** StrandsDeck
 
-**Summary:**
+**Summary:** taken from the extension.
 
-> A new tab page you set up yourself, with favourites, search, news and notes. Drag and resize all of it. No account, no tracking.
+**Description** (some Markdown works):
 
-**Description:**
+```markdown
+Tired of a new tab page with a few pinned links on top of a huge picture? Build your own with StrandsDeck (also written Strands Deck). Favorites, search, news, and notes: drag them, resize them, and add as many pages as you like. No account, no tracking, no ads.
 
-> StrandsDeck replaces the new tab page with one you set up yourself.
->
-> - Favourites, search, clock, news, notes and embedded pages
-> - Drag and resize everything, on as many pages as you want
-> - Follow sites, blogs, YouTube channels and subreddits
-> - Light and dark mode, built-in wallpapers or your own image
-> - Export and import your dashboard as a file
-> - English, German, Spanish, French and Hungarian
->
-> Your dashboard stays in your browser. There is no account, no tracking and no ads.
->
-> Why does Firefox mention search terms? The search box sends what you type to the search engine you use, like any search box. Firefox asks add-ons to say so. Your searches are never sent to us.
+**What you can put on it**
+
+- **Favorites:** as many as you want, as tiles or a list. Add the page you're on with one click, or import your bookmarks.
+- **Search:** starts with your browser's own engine. Type `cats -yt` to search YouTube instead, or add your own engines and shortcuts.
+- **News:** follow sites, blogs, YouTube channels and subreddits, and hide the topics you're sick of.
+- **Notes, a clock and embedded pages**, such as a Grafana panel or a camera feed.
+
+**Make it look the way you like**
+
+Light or dark, any accent color, built-in wallpapers or your own image. Use separate pages for work and home.
+
+**It's yours**
+
+Your dashboard stays in your browser, and you can export it as a file whenever you want. It's free and open source.
+
+**Why does Firefox mention search terms?**
+
+The search box sends what you type to the search engine you use, like any search box, and Firefox asks add-ons to say so. Your searches are never sent to us.
+
+Available in English, German, Spanish, French and Hungarian.
+```
+
+**Images**, taken in Firefox:
+
+| Image | Caption |
+| --- | --- |
+| [screenshot-1-dashboard.jpg](store/firefox/screenshot-1-dashboard.jpg) | Favourites, search, news and notes on one page |
+| [screenshot-2-light.jpg](store/firefox/screenshot-2-light.jpg) | Light mode, with news as cards and pages as tabs |
+| [screenshot-3-simple.jpg](store/firefox/screenshot-3-simple.jpg) | Or keep it simple |
+| [screenshot-4-widgets.jpg](store/firefox/screenshot-4-widgets.jpg) | The widgets you can add |
+| [screenshot-5-settings.jpg](store/firefox/screenshot-5-settings.jpg) | Themes, colours and wallpapers |
+
+**Icon:** [icon-128.png](store/icon-128.png)
 
 **Support site:** https://github.com/LordFren/strandsdeck/issues
 

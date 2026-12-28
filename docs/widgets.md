@@ -107,8 +107,11 @@ Double-click the note to edit it. Ctrl/⌘+Enter or clicking away saves; Esc can
 | `refreshMinutes` | `0` | Reloads the iframe every N minutes |
 | `cookies` | `false` | Lets the page use its cookies and storage, so it can stay signed in. Turn it on for pages that need a login or don't work without it, such as some Grafana setups |
 | `zoom` | `1` | 0.25–2 |
+| `background` | `"theme"` | What shows behind a page without a background of its own: `theme` (the card colour, light or dark), `transparent` (the card, or the wallpaper with **Frameless** on), or a colour such as `#ffffff` |
 
 The page runs in a sandbox. Scripts and forms work, but it can't replace your whole new tab. To sign in, turn on **Allow cookies and sign-in**; if the login insists on taking over the tab, sign in once in an ordinary tab first.
+
+StrandsDeck can't change the page itself. A page with its own background keeps it, and its text keeps its colours. If a simple page with black text is hard to read in dark mode, choose white as a custom colour. A page that declares itself dark gets the browser's dark background instead of being transparent.
 
 ## News (`news`)
 Headlines from any site that publishes RSS, Atom or JSON Feed: news sites, blogs, YouTube channels, subreddits, GitHub releases.

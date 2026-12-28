@@ -4,6 +4,8 @@ Text for the forms in the [Chrome Web Store dashboard](https://chrome.google.com
 
 Upload `strandsdeck-<version>-chrome.zip` to Chrome and `strandsdeck-<version>-edge.zip` to Edge.
 
+The Chrome listing: https://chromewebstore.google.com/detail/strandsdeck/pjklfeldjjigecijlibknkkdfkijhffd
+
 ## Store listing
 
 **Name and summary:** taken from the extension.
@@ -15,7 +17,7 @@ Upload `strandsdeck-<version>-chrome.zip` to Chrome and `strandsdeck-<version>-e
 **Description** (Chrome shows plain text, no Markdown):
 
 ```text
-Tired of a new tab page with a few pinned links on top of a huge picture? Build your own. Favourites, search, news and notes: drag them, resize them, and add as many pages as you like. No account, no tracking, no ads.
+Tired of a new tab page with a few pinned links on top of a huge picture? Build your own with StrandsDeck (also written Strands Deck). Favourites, search, news and notes: drag them, resize them, and add as many pages as you like. No account, no tracking, no ads.
 
 WHAT YOU CAN PUT ON IT
 
@@ -37,14 +39,14 @@ StrandsDeck is free and open source.
 Available in English, German, Spanish, French and Hungarian.
 ```
 
-**Images**, all in [store/](store/) and in the sizes Chrome asks for:
+**Images**, in the sizes Chrome asks for. The screenshots are in [store/chrome/](store/chrome/); Brave and Edge look the same, so Edge can use them too:
 
 | Field | File |
 | --- | --- |
 | Store icon | [icon-128.png](store/icon-128.png) |
-| Screenshots, in this order | [1](store/screenshot-1-dashboard.jpg), [2](store/screenshot-2-light.jpg), [3](store/screenshot-3-simple.jpg), [4](store/screenshot-4-widgets.jpg), [5](store/screenshot-5-settings.jpg) |
-| Small promo tile | [promo-small-440x280.jpg](store/promo-small-440x280.jpg) |
-| Marquee promo tile | [promo-marquee-1400x560.jpg](store/promo-marquee-1400x560.jpg) |
+| Screenshots, in this order | [1](store/chrome/screenshot-1-dashboard.jpg), [2](store/chrome/screenshot-2-light.jpg), [3](store/chrome/screenshot-3-simple.jpg), [4](store/chrome/screenshot-4-widgets.jpg), [5](store/chrome/screenshot-5-settings.jpg) |
+| Small promo tile | [promo-small-440x280.jpg](store/chrome/promo-small-440x280.jpg) |
+| Marquee promo tile | [promo-marquee-1400x560.jpg](store/chrome/promo-marquee-1400x560.jpg) |
 
 Leave the promo video empty.
 

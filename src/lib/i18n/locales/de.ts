@@ -119,6 +119,11 @@ export const de: Messages = {
   "edit.reset": "Wieder automatisch",
   "edit.resetDone": "Diese Größe folgt wieder dem breiten Layout",
   // embed
+  "embed.background": "Hintergrund",
+  "embed.bg.theme": "Farbe des Designs",
+  "embed.bg.transparent": "Transparent",
+  "embed.backgroundHint":
+    "Ist hinter Seiten zu sehen, die keinen eigenen Hintergrund haben. Ist der Text schlecht lesbar, probiere eine andere Farbe.",
   "embed.cookies": "Cookies und Anmeldung erlauben",
   "embed.cookiesHintFirefox":
     "Ausgeschaltet können Skripte der Seite keine Cookies und keinen Speicher nutzen, wodurch manche Seiten nicht funktionieren. In Firefox erhält die Website weiterhin Cookies aus deinen normalen Besuchen.",

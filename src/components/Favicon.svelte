@@ -36,7 +36,8 @@
   const fit = $derived(measured?.src === src ? measured.fit : null);
   const kind = $derived(fit?.kind);
   let lightSrc = $state("");
-  const darkPlate = $derived(!round && !bg && lightSrc === src);
+  // (No src at all, as for an emoji in Firefox, is not a light logo.)
+  const darkPlate = $derived(!round && !bg && !!src && lightSrc === src);
 </script>
 
 <span

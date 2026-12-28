@@ -119,6 +119,11 @@ export const hu: Messages = {
   "edit.reset": "Vissza automatikusra",
   "edit.resetDone": "Ez a méret újra a széles elrendezést követi",
   // embed
+  "embed.background": "Háttér",
+  "embed.bg.theme": "A téma színe",
+  "embed.bg.transparent": "Átlátszó",
+  "embed.backgroundHint":
+    "Azoknál az oldalaknál látszik, amelyeknek nincs saját hátterük. Ha a szöveg nehezen olvasható, próbálj másik színt.",
   "embed.cookies": "Sütik és bejelentkezés engedélyezése",
   "embed.cookiesHintFirefox":
     "Kikapcsolva az oldal szkriptjei nem használhatnak sütiket és tárhelyet, ezért egyes oldalak nem működnek. Firefoxban a webhely továbbra is megkapja a normál látogatásaid sütijeit.",

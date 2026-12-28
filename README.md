@@ -2,7 +2,9 @@
 
 # StrandsDeck
 
-A new tab page for Chrome, Brave, Edge and Firefox that you set up yourself. It has favourites, search, news and notes, and you can drag and resize all of it.
+StrandsDeck (also written Strands Deck) is a new tab page for Chrome, Brave, Edge and Firefox that you set up yourself. It has favourites, search, news and notes, and you can drag and resize all of it.
+
+**Get it for [Chrome, Brave and Edge](https://chromewebstore.google.com/detail/strandsdeck/pjklfeldjjigecijlibknkkdfkijhffd) or [Firefox](https://addons.mozilla.org/firefox/addon/strandsdeck/)**
 
 ![A StrandsDeck page with a clock, a search box, favourites, news and a note](docs/screenshot.jpg)
 
@@ -19,13 +21,23 @@ I wanted control over my own new tab again, and actual options. So this has a lo
 
 ## Install
 
-StrandsDeck isn't in the browser stores yet. Until it is, install it by hand:
+**Chrome, Brave, Edge and other Chromium browsers:** [Chrome Web Store](https://chromewebstore.google.com/detail/strandsdeck/pjklfeldjjigecijlibknkkdfkijhffd)
+
+**Firefox 147 or newer:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/strandsdeck/)
+
+Installed from a store, it updates itself. New versions can take a few days to get there.
+
+### By hand
+
+To get a new version before the stores have it:
 
 1. Download the zip for your browser from the [latest release](https://github.com/LordFren/strandsdeck/releases/latest).
 2. **Chrome, Brave, Edge, Vivaldi, Opera and Arc:** extract the zip into a folder you'll keep. Open `chrome://extensions` (`brave://extensions`, `edge://extensions`…), turn on **Developer mode**, click **Load unpacked** and pick the folder.
-3. **Firefox 147 or newer:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick the zip. Firefox removes it when it restarts; a version that stays has to come from Mozilla's store.
+3. **Firefox 147 or newer:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick the zip. Firefox removes it when it restarts; only the version from Firefox Add-ons stays.
 
-**To update**, export a backup first (**Settings → Backup**). In Chrome and the others, replace the files in the *same* folder and click reload on the extension's card: in a different folder the browser sees a new extension, with an empty dashboard. In Firefox, load the new zip.
+**To update** a version installed by hand, export a backup first (**Settings → Backup**). In Chrome and the others, replace the files in the *same* folder and click reload on the extension's card: in a different folder the browser sees a new extension, with an empty dashboard. In Firefox, load the new zip.
+
+**To switch to the store version**, export a backup, install it from the store, import the backup there, and then remove the old one. Chrome and the others see them as two extensions, each with its own dashboard.
 
 To build it yourself, see [Development](#development).
 
@@ -124,7 +136,7 @@ Every setting is described in [docs/widgets.md](docs/widgets.md).
 | An embedded page stays empty | The site probably doesn't allow embedding. If it's your own server, check its `X-Frame-Options` or `frame-ancestors` setting. |
 | A news source shows **Allow** | The site can't be read without your permission. Click it to allow that one site. |
 | The dashboard is empty after an update | The browser probably loaded it from a different folder, as a new extension. Import your backup, or load it from the old folder again. |
-| StrandsDeck is gone after restarting Firefox | That's how temporary add-ons work. Load it again, and import your backup if needed. |
+| StrandsDeck is gone after restarting Firefox | That's how add-ons loaded by hand work. Install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/strandsdeck/), and import your backup if needed. |
 
 For anything else, [open an issue](https://github.com/LordFren/strandsdeck/issues).
 

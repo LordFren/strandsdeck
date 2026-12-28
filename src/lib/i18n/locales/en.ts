@@ -122,6 +122,10 @@ export const en = {
   "edit.reset": "Back to automatic",
   "edit.resetDone": "This size follows the wide layout again",
   // embed
+  "embed.background": "Background",
+  "embed.bg.theme": "Theme colour",
+  "embed.bg.transparent": "Transparent",
+  "embed.backgroundHint": "Shows behind pages that have no background of their own. If the text is hard to read, try another colour.",
   "embed.cookies": "Allow cookies and sign-in",
   "embed.cookiesHintFirefox":
     "Off, the page's scripts can't use cookies or storage, which breaks some pages. In Firefox, the site itself still receives cookies from your normal visits.",

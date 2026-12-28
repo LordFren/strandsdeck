@@ -19,6 +19,14 @@ it("broken settings fall back to the defaults", () => {
   expect(parseSettings(notes, { text: "x", fontSize: 9000 })).toEqual({ text: "", fontSize: 15 });
 });
 
+it("a broken embed background falls back to the theme and leaves the rest alone", () => {
+  const embed = getWidget("embed")!;
+  const background = (value: unknown) => parseSettings(embed, { url: "https://a.example", background: value });
+  for (const good of ["theme", "transparent", "#12abEF"]) expect(background(good).background).toBe(good);
+  for (const bad of ["url(https://b.example/x.png)", "red", "#fff;color:red", 7, null])
+    expect(background(bad), String(bad)).toMatchObject({ url: "https://a.example", background: "theme" });
+});
+
 it("a widget with its own header is called by its name until the user empties the title", () => {
   const news = getWidget("news")!;
   expect(widgetTitle(news, undefined)).not.toBe("");

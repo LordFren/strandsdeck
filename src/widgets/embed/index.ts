@@ -10,6 +10,12 @@ const EmbedSettingsSchema = z.object({
   /** Let the page use its cookies and storage, so it can be signed in (see Embed.svelte for what off means). */
   cookies: z.boolean().default(false),
   zoom: z.number().min(0.25).max(2).default(1),
+  /** Behind pages that have no background of their own: the theme's card colour, nothing, or a #rrggbb colour. */
+  background: z
+    .union([z.enum(["theme", "transparent"]), z.string().regex(/^#[0-9a-f]{6}$/i)])
+    .default("theme")
+    // Only this one falls back when it's broken: the address and the rest stay.
+    .catch("theme"),
 });
 export type EmbedSettings = z.infer<typeof EmbedSettingsSchema>;
 
