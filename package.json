@@ -33,7 +33,7 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
-    "@fontsource-variable/lexend": "^5.3.1",
+    "@fontsource-variable/lexend": "^6.0.1",
     "dompurify": "^3.5.2",
     "gridstack": "14.0.0",
     "marked": "^18.4.4",
